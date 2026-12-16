@@ -349,3 +349,8 @@ p, li, dd, dt, figcaption, blockquote, label {
         opacity: 1;
     }
 }
+
+/* segunda seta dos botões (animação): fora do texto lido por leitores e robôs de triagem */
+.pb-arrow-copy::before {
+    content: attr(data-a);
+}

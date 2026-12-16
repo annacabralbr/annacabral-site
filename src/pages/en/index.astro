@@ -15,7 +15,7 @@ const cases = [
         index: "01",
         client: "Personal project · Fem · web app",
         title: "An app for women in every life stage",
-        meta: "2026 · end-to-end product · live",
+        meta: "2026 · end to end · live and tested every week",
         tags: "Discovery · Product · UI · Accessibility",
         src: "/img/fem/intro-1.png",
         loader: { splash: "/img/fem/carregamento.png", after: "/img/fem/seu-dia.png", alt: "Fem home screen, Your day, with calories, workout, walking, water and protein (app in Portuguese)" },
@@ -81,14 +81,14 @@ const process: [string, string][] = [
     ["Accessible and well written", "Contrast, focus and microcopy are part of the work, not a final fix. Every form error has a clear way out."],
 ]
 
-const cvcList = ["New website and app experiences", "UX for every product, up to checkout", "Flights facelift", "Ongoing UX support", "Atlas, the website used in physical stores"]
+const cvcList = ["UX for every website and app product, from search to checkout", "Flights facelift: the first product moved from legacy to the design system", "AI to speed up research, prototyping and analysis", "Ongoing UX support for B2C products", "Atlas, the website used in physical stores"]
 ---
 
 <Base lang="en" title="Anna Cabral · Senior Product Designer" description="Portfolio of Anna Cabral, Senior Product Designer (UX/UI) based in Curitiba, Brazil. Case studies for Smiles, GOL, Grupo Ultra and CVC Viagens.">
     <!-- hero -->
     <section class="hero">
         <p class="label">UX/UI · Curitiba, Brazil · remote</p>
-        <HeroTitle client:load text="Product design|driven by" words="data., people., business., research., AI." fontSize={132} interval={2200} />
+        <HeroTitle client:load text="Product design|accelerated" words="with AI." fontSize={132} interval={2200} />
         <div class="hero-foot">
             <p class="body-l hero-lead">Senior Product Designer at CVC Viagens, Brazil's largest travel company. I design the B2C website and app experience, from search to checkout.</p>
             <div class="hero-actions">
@@ -110,7 +110,7 @@ const cvcList = ["New website and app experiences", "UX for every product, up to
             <div class="cvc-text">
                 <p class="label">Under NDA · presented live</p>
                 <RevealText text={"CVC Viagens: new experiences for the B2C website\u00a0and\u00a0app"} highlight="for the B2C website and app" fontSize={64} />
-                <p class="body">Since April 2024 at Brazil's largest travel company. I design new experiences for the B2C website and app, covering UX for every product from search to checkout. I also provide ongoing UX support for these products and work on Atlas, the website used in physical stores. Because this work is under NDA, I present screens, decisions and results in a call.</p>
+                <p class="body">Since 2024 at Brazil's largest travel company. I design the new B2C website and app experiences, from search to checkout, on a team of 3 designers for the whole area. Since the work is under NDA, I walk through screens, decisions and results in a conversation.</p>
                 <PillButton client:visible primary label="Book a walkthrough ↗" link={`mailto:${EMAIL}?subject=${encodeURIComponent("CVC case walkthrough")}`} />
             </div>
             <ul class="cvc-list">
@@ -119,7 +119,12 @@ const cvcList = ["New website and app experiences", "UX for every product, up to
         </div>
 
         <div class="grid">
-            {cases.map((c) => <div class="fade"><ScreenCard client:visible {...c} /></div>)}
+            {cases.map((c) => (
+                <>
+                    {c.index === "02" && <p class="label older">Earlier cases · 2022–2023</p>}
+                    <div class="fade"><ScreenCard client:visible {...c} /></div>
+                </>
+            ))}
         </div>
     </section>
 
@@ -134,7 +139,7 @@ const cvcList = ["New website and app experiences", "UX for every product, up to
                 <p class="body">I design digital products for brands such as GOL/Smiles, Grupo Ultra and CVC Viagens. I hold a degree in Product Design from Anhembi Morumbi University and keep studying data, business and AI applied to products.</p>
                 <dl class="stats">
                     <div><dt class="h2">5+</dt><dd class="label">years in product design</dd></div>
-                    <div><dt class="h2">2.5</dt><dd class="label">years on CVC's B2C products</dd></div>
+                    <div><dt class="h2">2+</dt><dd class="label">years on CVC's B2C products</dd></div>
                     <div><dt class="h2">10+</dt><dd class="label">brands served</dd></div>
                 </dl>
             </div>
@@ -147,7 +152,7 @@ const cvcList = ["New website and app experiences", "UX for every product, up to
             <div class="title-col"><RevealText text="How I work" highlight="work" fontSize={96} /></div>
             <p class="label">End-to-end UX</p>
         </div>
-        <ProcessAccordion client:load items={process} panelHeight={460} />
+        <ProcessAccordion client:load items={process} panelHeight={340} />
     </section>
 
     <!-- brands -->
@@ -160,7 +165,7 @@ const cvcList = ["New website and app experiences", "UX for every product, up to
     <!-- contact -->
     <footer class="contact dark" slot="after">
         <p class="label">Contact</p>
-        <RevealText text="Have a complex product? Let's make it simple together." highlight="Let's make it simple together." fontSize={120} color="#FAFAF7" align="center" />
+        <RevealText text="Looking for a Senior Product Designer? Let's talk." highlight="Let's talk." fontSize={120} color="#FAFAF7" align="center" />
         <div class="contact-actions">
             <PillButton client:visible primary ink="#FAFAF7" label={`${EMAIL} ↗`} link={`mailto:${EMAIL}`} />
             <PillButton client:visible ink="#FAFAF7" label="Download CV (PDF) ↓" link="/cv-anna-cabral-en.pdf" newTab />
@@ -230,6 +235,12 @@ const cvcList = ["New website and app experiences", "UX for every product, up to
         padding: 18px 0;
         border-bottom: 1px solid var(--line);
         color: var(--ink);
+    }
+    .older {
+        grid-column: 1 / -1;
+        margin: 0 0 -48px;
+        padding-top: 32px;
+        border-top: 1px solid var(--line);
     }
     .grid {
         display: grid;

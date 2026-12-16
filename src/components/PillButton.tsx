@@ -98,7 +98,8 @@ export default function PillButton(props: PillButtonProps) {
             <span aria-hidden="true" style={{ display: "inline-block", overflow: "hidden", height: "1.2em", lineHeight: "1.2em" }}>
                 <motion.span style={{ display: "block" }} animate={{ y: hover && animate ? "-1.2em" : "0em" }} transition={{ duration: 0.35, ease: [0.22, 0.61, 0.36, 1] }}>
                     <span style={{ display: "block" }}>{arrow}</span>
-                    <span style={{ display: "block" }}>{arrow}</span>
+                    {/* cópia da seta só para a animação: desenhada por CSS, fica fora do texto da página */}
+                    <span className="pb-arrow-copy" data-a={arrow} style={{ display: "block", height: "1.2em" }} />
                 </motion.span>
             </span>
         </motion.a>
